@@ -1,0 +1,10 @@
+# Automatic HTTPS (Let's Encrypt). Set DOMAIN in .env. Game traffic uses wss:// via the same certificate.
+{$DOMAIN:localhost} {
+	encode zstd gzip
+	handle /ws/* {
+		reverse_proxy game-local:9001
+	}
+	handle {
+		reverse_proxy master:8080
+	}
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Custom Mope-style Game</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<canvas id="gl"></canvas><canvas id="ov"></canvas>
+<div id="hud" hidden>
+  <div id="lb"><b>Leaderboard</b><ol id="lbRows"></ol></div>
+  <div id="stats"><div id="animalName"></div>
+    <div class="bar"><i id="xpBar"></i><span id="xpText"></span></div>
+    <div class="bar hp"><i id="hpBar"></i></div>
+    <div id="meters"><div class="bar m air" id="mAir"><i></i><span>air</span></div><div class="bar m heat" id="mHeat"><i></i><span>cold</span></div><div class="bar m thirst" id="mThirst"><i></i><span>thirst</span></div></div>
+  </div>
+  <div id="evolve"></div>
+  <canvas id="mini" width="140" height="140"></canvas>
+  <div id="duelBtn" hidden></div>
+  <div id="toast"></div>
+  <div id="countdown"></div>
+  <button id="ability" title="Ability (Space)">⚡</button>
+  <div id="debug"></div>
+</div>
+<div id="menu">
+  <div class="card">
+    <h1>Custom Mope-style</h1>
+    <p class="sub">Eat, evolve, survive.</p>
+    <input id="name" maxlength="16" placeholder="Nickname" autocomplete="off">
+    <select id="region"></select>
+    <button id="play" class="primary">Play</button>
+    <div id="status"></div>
+    <details id="acct"><summary id="acctSummary">Account</summary>
+      <div id="loggedOut"><input id="user" placeholder="Username" autocomplete="username"><input id="pass" type="password" placeholder="Password (8+)" autocomplete="current-password">
+        <div class="row"><button id="login">Log in</button><button id="register">Register</button></div></div>
+      <div id="loggedIn" hidden><div id="me"></div><button id="logout">Log out</button></div>
+      <div id="acctMsg"></div>
+    </details>
+    <details><summary>Global leaderboard</summary><ol id="globalLb"></ol></details>
+    <details><summary>Settings</summary><label>Graphics <select id="quality"><option value="0.6">Low</option><option value="1" selected>Medium</option><option value="2">High</option></select></label><div id="gfx"></div></details>
+  </div>
+</div>
+<div id="death" hidden><div class="card"><h2>You died</h2><p id="deathMsg"></p><button id="again" class="primary">Play again</button></div></div>
+<script src="/main.js" type="module"></script>
+</body></html>

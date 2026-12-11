@@ -1,0 +1,19 @@
+{
+  "name": "custom-mope-project",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build:client": "bun build client/src/main.ts client/src/networking/net.worker.ts --outdir client/public --target browser --entry-naming '[name].[ext]' --minify",
+    "assets:index": "python3 scripts/build_asset_index.py",
+    "animals:gen": "python3 scripts/gen_animals.py",
+    "dev:master": "bun servers/master-server/main.ts",
+    "dev:account": "bun servers/account-server/main.ts",
+    "dev:game": "bun servers/game-server/main.ts",
+    "dev": "bun scripts/dev.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test tests/ && python3 -I tests/test_asset_fetcher.py",
+    "backup": "scripts/backup_db.sh"
+  },
+  "devDependencies": { "typescript": "^5.6.0", "@types/bun": "latest" }
+}

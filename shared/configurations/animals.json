@@ -1,0 +1,907 @@
+{
+ "version": 1,
+ "xpByTier": {
+  "1": 0,
+  "2": 120,
+  "3": 400,
+  "4": 1000,
+  "5": 2500,
+  "6": 6000,
+  "7": 14000,
+  "8": 30000,
+  "9": 60000
+ },
+ "biomes": [
+  "ocean",
+  "land",
+  "arctic",
+  "desert",
+  "volcano"
+ ],
+ "foods": [
+  {
+   "id": 0,
+   "key": "berry",
+   "biome": "land",
+   "xp": 4,
+   "plant": true
+  },
+  {
+   "id": 1,
+   "key": "algae",
+   "biome": "ocean",
+   "xp": 4,
+   "plant": true
+  },
+  {
+   "id": 2,
+   "key": "frostfruit",
+   "biome": "arctic",
+   "xp": 5,
+   "plant": true
+  },
+  {
+   "id": 3,
+   "key": "cactus_fruit",
+   "biome": "desert",
+   "xp": 5,
+   "plant": true
+  },
+  {
+   "id": 4,
+   "key": "ember_fruit",
+   "biome": "volcano",
+   "xp": 6,
+   "plant": true
+  },
+  {
+   "id": 5,
+   "key": "meat",
+   "biome": null,
+   "xp": 8,
+   "plant": false
+  }
+ ],
+ "animals": [
+  {
+   "id": 1,
+   "key": "mouse",
+   "name": "Mouse",
+   "tier": 1,
+   "line": "land",
+   "diet": "herbivore",
+   "xpRequired": 0,
+   "radius": 16.0,
+   "speed": 206,
+   "maxHp": 40,
+   "bite": 8.0,
+   "flags": [],
+   "ability": null,
+   "evolvesTo": [
+    2
+   ]
+  },
+  {
+   "id": 2,
+   "key": "rabbit",
+   "name": "Rabbit",
+   "tier": 2,
+   "line": "land",
+   "diet": "herbivore",
+   "xpRequired": 120,
+   "radius": 19.5,
+   "speed": 197,
+   "maxHp": 54,
+   "bite": 11.2,
+   "flags": [],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 6,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    3,
+    4,
+    14
+   ]
+  },
+  {
+   "id": 3,
+   "key": "deer",
+   "name": "Deer",
+   "tier": 3,
+   "line": "land",
+   "diet": "herbivore",
+   "xpRequired": 400,
+   "radius": 23.8,
+   "speed": 188,
+   "maxHp": 73,
+   "bite": 15.7,
+   "flags": [],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 6,
+    "duration": 1.8
+   },
+   "evolvesTo": [
+    5,
+    27
+   ]
+  },
+  {
+   "id": 4,
+   "key": "fox",
+   "name": "Fox",
+   "tier": 3,
+   "line": "land",
+   "diet": "omnivore",
+   "xpRequired": 400,
+   "radius": 23.8,
+   "speed": 188,
+   "maxHp": 73,
+   "bite": 15.7,
+   "flags": [],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 7,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    6,
+    21
+   ]
+  },
+  {
+   "id": 5,
+   "key": "boar",
+   "name": "Boar",
+   "tier": 4,
+   "line": "land",
+   "diet": "omnivore",
+   "xpRequired": 1000,
+   "radius": 29.1,
+   "speed": 179,
+   "maxHp": 98,
+   "bite": 22.0,
+   "flags": [],
+   "ability": {
+    "kind": "harden",
+    "cooldown": 9,
+    "duration": 2.5
+   },
+   "evolvesTo": [
+    7,
+    32,
+    9
+   ]
+  },
+  {
+   "id": 6,
+   "key": "wolf",
+   "name": "Wolf",
+   "tier": 4,
+   "line": "land",
+   "diet": "carnivore",
+   "xpRequired": 1000,
+   "radius": 29.1,
+   "speed": 179,
+   "maxHp": 98,
+   "bite": 22.0,
+   "flags": [],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 10,
+    "duration": 0.4
+   },
+   "evolvesTo": [
+    10,
+    8
+   ]
+  },
+  {
+   "id": 7,
+   "key": "bear",
+   "name": "Bear",
+   "tier": 5,
+   "line": "land",
+   "diet": "omnivore",
+   "xpRequired": 2500,
+   "radius": 35.4,
+   "speed": 170,
+   "maxHp": 133,
+   "bite": 30.7,
+   "flags": [],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 10,
+    "duration": 0.4
+   },
+   "evolvesTo": [
+    11
+   ]
+  },
+  {
+   "id": 8,
+   "key": "eagle",
+   "name": "Eagle",
+   "tier": 5,
+   "line": "land",
+   "diet": "carnivore",
+   "xpRequired": 2500,
+   "radius": 35.4,
+   "speed": 170,
+   "maxHp": 133,
+   "bite": 30.7,
+   "flags": [
+    "flies"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 7,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    13
+   ]
+  },
+  {
+   "id": 9,
+   "key": "moose",
+   "name": "Moose",
+   "tier": 5,
+   "line": "land",
+   "diet": "herbivore",
+   "xpRequired": 2500,
+   "radius": 35.4,
+   "speed": 170,
+   "maxHp": 133,
+   "bite": 30.7,
+   "flags": [],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 8,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    11
+   ]
+  },
+  {
+   "id": 10,
+   "key": "lion",
+   "name": "Lion",
+   "tier": 6,
+   "line": "land",
+   "diet": "carnivore",
+   "xpRequired": 6000,
+   "radius": 43.2,
+   "speed": 161,
+   "maxHp": 179,
+   "bite": 43.0,
+   "flags": [],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 8,
+    "duration": 1.6
+   },
+   "evolvesTo": [
+    12
+   ]
+  },
+  {
+   "id": 11,
+   "key": "rhino",
+   "name": "Rhino",
+   "tier": 7,
+   "line": "land",
+   "diet": "herbivore",
+   "xpRequired": 14000,
+   "radius": 52.8,
+   "speed": 152,
+   "maxHp": 242,
+   "bite": 60.2,
+   "flags": [],
+   "ability": {
+    "kind": "harden",
+    "cooldown": 10,
+    "duration": 3
+   },
+   "evolvesTo": [
+    12
+   ]
+  },
+  {
+   "id": 12,
+   "key": "elephant",
+   "name": "Elephant",
+   "tier": 8,
+   "line": "land",
+   "diet": "herbivore",
+   "xpRequired": 30000,
+   "radius": 64.4,
+   "speed": 143,
+   "maxHp": 327,
+   "bite": 84.3,
+   "flags": [],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 12,
+    "duration": 0.5
+   },
+   "evolvesTo": [
+    13
+   ]
+  },
+  {
+   "id": 13,
+   "key": "dragon",
+   "name": "Dragon",
+   "tier": 9,
+   "line": "land",
+   "diet": "carnivore",
+   "xpRequired": 60000,
+   "radius": 78.5,
+   "speed": 134,
+   "maxHp": 441,
+   "bite": 118.1,
+   "flags": [
+    "flies",
+    "fireproof"
+   ],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 12,
+    "duration": 0.6
+   },
+   "evolvesTo": []
+  },
+  {
+   "id": 14,
+   "key": "turtle",
+   "name": "Turtle",
+   "tier": 3,
+   "line": "ocean",
+   "diet": "herbivore",
+   "xpRequired": 400,
+   "radius": 23.8,
+   "speed": 188,
+   "maxHp": 73,
+   "bite": 15.7,
+   "flags": [
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "harden",
+    "cooldown": 9,
+    "duration": 2.5
+   },
+   "evolvesTo": [
+    15
+   ]
+  },
+  {
+   "id": 15,
+   "key": "pufferfish",
+   "name": "Pufferfish",
+   "tier": 4,
+   "line": "ocean",
+   "diet": "omnivore",
+   "xpRequired": 1000,
+   "radius": 29.1,
+   "speed": 179,
+   "maxHp": 98,
+   "bite": 22.0,
+   "flags": [
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "harden",
+    "cooldown": 9,
+    "duration": 2.5
+   },
+   "evolvesTo": [
+    16
+   ]
+  },
+  {
+   "id": 16,
+   "key": "octopus",
+   "name": "Octopus",
+   "tier": 5,
+   "line": "ocean",
+   "diet": "carnivore",
+   "xpRequired": 2500,
+   "radius": 35.4,
+   "speed": 170,
+   "maxHp": 133,
+   "bite": 30.7,
+   "flags": [
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "dive",
+    "cooldown": 10,
+    "duration": 3
+   },
+   "evolvesTo": [
+    17
+   ]
+  },
+  {
+   "id": 17,
+   "key": "shark",
+   "name": "Shark",
+   "tier": 6,
+   "line": "ocean",
+   "diet": "carnivore",
+   "xpRequired": 6000,
+   "radius": 43.2,
+   "speed": 161,
+   "maxHp": 179,
+   "bite": 43.0,
+   "flags": [
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 8,
+    "duration": 1.6
+   },
+   "evolvesTo": [
+    18
+   ]
+  },
+  {
+   "id": 18,
+   "key": "orca",
+   "name": "Orca",
+   "tier": 7,
+   "line": "ocean",
+   "diet": "carnivore",
+   "xpRequired": 14000,
+   "radius": 52.8,
+   "speed": 152,
+   "maxHp": 242,
+   "bite": 60.2,
+   "flags": [
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "dive",
+    "cooldown": 10,
+    "duration": 3
+   },
+   "evolvesTo": [
+    19
+   ]
+  },
+  {
+   "id": 19,
+   "key": "whale",
+   "name": "Whale",
+   "tier": 8,
+   "line": "ocean",
+   "diet": "omnivore",
+   "xpRequired": 30000,
+   "radius": 64.4,
+   "speed": 143,
+   "maxHp": 327,
+   "bite": 84.3,
+   "flags": [
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 12,
+    "duration": 0.5
+   },
+   "evolvesTo": [
+    20
+   ]
+  },
+  {
+   "id": 20,
+   "key": "kraken",
+   "name": "Kraken",
+   "tier": 9,
+   "line": "ocean",
+   "diet": "carnivore",
+   "xpRequired": 60000,
+   "radius": 78.5,
+   "speed": 134,
+   "maxHp": 441,
+   "bite": 118.1,
+   "flags": [
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "dive",
+    "cooldown": 10,
+    "duration": 4
+   },
+   "evolvesTo": []
+  },
+  {
+   "id": 21,
+   "key": "penguin",
+   "name": "Penguin",
+   "tier": 4,
+   "line": "arctic",
+   "diet": "omnivore",
+   "xpRequired": 1000,
+   "radius": 29.1,
+   "speed": 179,
+   "maxHp": 98,
+   "bite": 22.0,
+   "flags": [
+    "coldResistant"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 7,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    22
+   ]
+  },
+  {
+   "id": 22,
+   "key": "seal",
+   "name": "Seal",
+   "tier": 5,
+   "line": "arctic",
+   "diet": "carnivore",
+   "xpRequired": 2500,
+   "radius": 35.4,
+   "speed": 170,
+   "maxHp": 133,
+   "bite": 30.7,
+   "flags": [
+    "coldResistant",
+    "aquatic"
+   ],
+   "ability": {
+    "kind": "dive",
+    "cooldown": 10,
+    "duration": 3
+   },
+   "evolvesTo": [
+    23
+   ]
+  },
+  {
+   "id": 23,
+   "key": "polar_bear",
+   "name": "Polar Bear",
+   "tier": 6,
+   "line": "arctic",
+   "diet": "carnivore",
+   "xpRequired": 6000,
+   "radius": 43.2,
+   "speed": 161,
+   "maxHp": 179,
+   "bite": 43.0,
+   "flags": [
+    "coldResistant"
+   ],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 10,
+    "duration": 0.4
+   },
+   "evolvesTo": [
+    24
+   ]
+  },
+  {
+   "id": 24,
+   "key": "walrus",
+   "name": "Walrus",
+   "tier": 7,
+   "line": "arctic",
+   "diet": "omnivore",
+   "xpRequired": 14000,
+   "radius": 52.8,
+   "speed": 152,
+   "maxHp": 242,
+   "bite": 60.2,
+   "flags": [
+    "coldResistant"
+   ],
+   "ability": {
+    "kind": "harden",
+    "cooldown": 10,
+    "duration": 3
+   },
+   "evolvesTo": [
+    25
+   ]
+  },
+  {
+   "id": 25,
+   "key": "mammoth",
+   "name": "Mammoth",
+   "tier": 8,
+   "line": "arctic",
+   "diet": "herbivore",
+   "xpRequired": 30000,
+   "radius": 64.4,
+   "speed": 143,
+   "maxHp": 327,
+   "bite": 84.3,
+   "flags": [
+    "coldResistant"
+   ],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 12,
+    "duration": 0.5
+   },
+   "evolvesTo": [
+    26
+   ]
+  },
+  {
+   "id": 26,
+   "key": "yeti",
+   "name": "Yeti",
+   "tier": 9,
+   "line": "arctic",
+   "diet": "carnivore",
+   "xpRequired": 60000,
+   "radius": 78.5,
+   "speed": 134,
+   "maxHp": 441,
+   "bite": 118.1,
+   "flags": [
+    "coldResistant"
+   ],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 12,
+    "duration": 0.6
+   },
+   "evolvesTo": []
+  },
+  {
+   "id": 27,
+   "key": "camel",
+   "name": "Camel",
+   "tier": 4,
+   "line": "desert",
+   "diet": "herbivore",
+   "xpRequired": 1000,
+   "radius": 29.1,
+   "speed": 179,
+   "maxHp": 98,
+   "bite": 22.0,
+   "flags": [
+    "desertAdapted"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 8,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    28
+   ]
+  },
+  {
+   "id": 28,
+   "key": "scorpion",
+   "name": "Scorpion",
+   "tier": 5,
+   "line": "desert",
+   "diet": "carnivore",
+   "xpRequired": 2500,
+   "radius": 35.4,
+   "speed": 170,
+   "maxHp": 133,
+   "bite": 30.7,
+   "flags": [
+    "desertAdapted"
+   ],
+   "ability": {
+    "kind": "harden",
+    "cooldown": 9,
+    "duration": 2.5
+   },
+   "evolvesTo": [
+    29
+   ]
+  },
+  {
+   "id": 29,
+   "key": "cobra",
+   "name": "Cobra",
+   "tier": 6,
+   "line": "desert",
+   "diet": "carnivore",
+   "xpRequired": 6000,
+   "radius": 43.2,
+   "speed": 161,
+   "maxHp": 179,
+   "bite": 43.0,
+   "flags": [
+    "desertAdapted"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 7,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    30
+   ]
+  },
+  {
+   "id": 30,
+   "key": "vulture",
+   "name": "Vulture",
+   "tier": 7,
+   "line": "desert",
+   "diet": "carnivore",
+   "xpRequired": 14000,
+   "radius": 52.8,
+   "speed": 152,
+   "maxHp": 242,
+   "bite": 60.2,
+   "flags": [
+    "desertAdapted",
+    "flies"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 8,
+    "duration": 1.6
+   },
+   "evolvesTo": [
+    31
+   ]
+  },
+  {
+   "id": 31,
+   "key": "sandwyrm",
+   "name": "Sandwyrm",
+   "tier": 9,
+   "line": "desert",
+   "diet": "carnivore",
+   "xpRequired": 60000,
+   "radius": 78.5,
+   "speed": 134,
+   "maxHp": 441,
+   "bite": 118.1,
+   "flags": [
+    "desertAdapted"
+   ],
+   "ability": {
+    "kind": "dive",
+    "cooldown": 10,
+    "duration": 3
+   },
+   "evolvesTo": []
+  },
+  {
+   "id": 32,
+   "key": "salamander",
+   "name": "Salamander",
+   "tier": 5,
+   "line": "volcano",
+   "diet": "carnivore",
+   "xpRequired": 2500,
+   "radius": 35.4,
+   "speed": 170,
+   "maxHp": 133,
+   "bite": 30.7,
+   "flags": [
+    "fireproof"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 7,
+    "duration": 1.5
+   },
+   "evolvesTo": [
+    33
+   ]
+  },
+  {
+   "id": 33,
+   "key": "hellhound",
+   "name": "Hellhound",
+   "tier": 6,
+   "line": "volcano",
+   "diet": "carnivore",
+   "xpRequired": 6000,
+   "radius": 43.2,
+   "speed": 161,
+   "maxHp": 179,
+   "bite": 43.0,
+   "flags": [
+    "fireproof"
+   ],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 10,
+    "duration": 0.4
+   },
+   "evolvesTo": [
+    34
+   ]
+  },
+  {
+   "id": 34,
+   "key": "phoenix",
+   "name": "Phoenix",
+   "tier": 7,
+   "line": "volcano",
+   "diet": "carnivore",
+   "xpRequired": 14000,
+   "radius": 52.8,
+   "speed": 152,
+   "maxHp": 242,
+   "bite": 60.2,
+   "flags": [
+    "fireproof",
+    "flies"
+   ],
+   "ability": {
+    "kind": "sprint",
+    "cooldown": 8,
+    "duration": 1.6
+   },
+   "evolvesTo": [
+    35
+   ]
+  },
+  {
+   "id": 35,
+   "key": "magma_golem",
+   "name": "Magma Golem",
+   "tier": 8,
+   "line": "volcano",
+   "diet": "omnivore",
+   "xpRequired": 30000,
+   "radius": 64.4,
+   "speed": 143,
+   "maxHp": 327,
+   "bite": 84.3,
+   "flags": [
+    "fireproof"
+   ],
+   "ability": {
+    "kind": "harden",
+    "cooldown": 10,
+    "duration": 3
+   },
+   "evolvesTo": [
+    36
+   ]
+  },
+  {
+   "id": 36,
+   "key": "inferno_drake",
+   "name": "Inferno Drake",
+   "tier": 9,
+   "line": "volcano",
+   "diet": "carnivore",
+   "xpRequired": 60000,
+   "radius": 78.5,
+   "speed": 134,
+   "maxHp": 441,
+   "bite": 118.1,
+   "flags": [
+    "fireproof",
+    "flies"
+   ],
+   "ability": {
+    "kind": "roar",
+    "cooldown": 12,
+    "duration": 0.6
+   },
+   "evolvesTo": []
+  }
+ ]
+}

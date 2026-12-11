@@ -1,0 +1,52 @@
+# docker compose up --build        (copy .env.example to .env first)
+services:
+  master:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    command: ["bun", "servers/master-server/main.ts"]
+    environment: &common
+      SERVICE_KEY: ${SERVICE_KEY:?set SERVICE_KEY in .env}
+      ACCOUNT_URL: http://account:9003
+      MASTER_URL: http://master:8080
+      MASTER_PORT: "8080"
+    depends_on: [account]
+    restart: unless-stopped
+    healthcheck: { test: ["CMD", "bun", "-e", "fetch('http://localhost:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 15s }
+
+  account:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    command: ["bun", "servers/account-server/main.ts"]
+    environment: { SERVICE_KEY: "${SERVICE_KEY}", DB_PATH: /app/data/accounts.sqlite, ACCOUNT_PORT: "9003" }
+    volumes: [dbdata:/app/data]
+    restart: unless-stopped
+
+  game-local:                 # one container per region; copy this block for more regions (change REGION, PUBLIC_WS_URL)
+    build: { context: ., dockerfile: docker/Dockerfile }
+    command: ["bun", "servers/game-server/main.ts"]
+    environment:
+      <<: *common
+      REGION: ${REGION:-local}
+      GAME_PORT: "9001"
+      PUBLIC_WS_URL: ${PUBLIC_WS_URL:-ws://localhost:9001/ws}
+      ADMIN_KEY: ${ADMIN_KEY:-}
+      MAX_PLAYERS: ${MAX_PLAYERS:-80}
+    ports: ["9001:9001"]
+    depends_on: [master]
+    restart: unless-stopped
+
+  backup:                     # daily consistent SQLite backups, 14 kept
+    build: { context: ., dockerfile: docker/Dockerfile }
+    entrypoint: ["sh", "-c", "while true; do DB_PATH=/app/data/accounts.sqlite BACKUP_DIR=/app/data/backups bash scripts/backup_db.sh || true; sleep 86400; done"]
+    user: root
+    volumes: [dbdata:/app/data]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    profiles: ["https"]       # docker compose --profile https up -d
+    ports: ["80:80", "443:443"]
+    environment: { DOMAIN: "${DOMAIN:-localhost}" }
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    depends_on: [master, game-local]
+    restart: unless-stopped
+
+volumes: { dbdata: {}, caddy_data: {} }

@@ -1,0 +1,10 @@
+node_modules/
+data/
+.env
+client/public/main.js
+client/public/net.worker.js
+python-tools/download_reports/*
+!python-tools/download_reports/.gitkeep
+__pycache__/
+*.part
+bun.lock*

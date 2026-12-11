@@ -1,0 +1,22 @@
+{
+  "_comment": "Every URL here is downloaded only if its host is enabled in downloader_config.json (and, for hosts with requires_explicit_permission, has a non-empty authorization_ref). Entries may use url_template + range to expand numbered frames, e.g. sprite sheets / animation frames.",
+  "version": 1,
+  "assets": [
+    {
+      "url": "https://s3.mope.io/REPLACE_ME/example.png",
+      "category": "textures",
+      "license": "authorized-by-owner",
+      "source": "s3.mope.io",
+      "enabled": false
+    },
+    {
+      "url_template": "https://s3.mope.io/REPLACE_ME/animals/mouse/frame_{n:03d}.png",
+      "range": [0, 15],
+      "category": "animations",
+      "subdir": "mouse",
+      "license": "authorized-by-owner",
+      "source": "s3.mope.io",
+      "enabled": false
+    }
+  ]
+}

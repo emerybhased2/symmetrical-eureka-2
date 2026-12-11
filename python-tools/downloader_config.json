@@ -1,0 +1,38 @@
+{
+  "downloader": {
+    "enabled": true,
+    "global_concurrency": 75,
+    "per_host_concurrency": 10,
+    "per_host_min_interval_seconds": 0.05,
+    "timeout_seconds": 45,
+    "max_retries": 5,
+    "exponential_backoff": true,
+    "backoff_base_seconds": 1.0,
+    "backoff_max_seconds": 60.0,
+    "resume_downloads": true,
+    "sha256_verification": true,
+    "duplicate_detection": true,
+    "automatic_categorization": true,
+    "generate_reports": true,
+    "output_root": "../assets",
+    "report_dir": "download_reports",
+    "user_agent": "custom-mope-asset-fetcher/1.0"
+  },
+  "sources": {
+    "mope.io": {
+      "enabled": false,
+      "requires_explicit_permission": true,
+      "authorization_ref": ""
+    },
+    "s3.mope.io": {
+      "enabled": false,
+      "requires_explicit_permission": true,
+      "authorization_ref": ""
+    },
+    "localhost": {
+      "enabled": true,
+      "requires_explicit_permission": false,
+      "per_host_concurrency": 10
+    }
+  }
+}
